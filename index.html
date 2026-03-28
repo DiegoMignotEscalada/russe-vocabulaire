@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Русский — Vocabulaire</title>
+<meta name="theme-color" content="#0a0a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vocab RU">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%E2%80%94%20Vocabulaire%22%2C%20%22short_name%22%3A%20%22Vocab%20RU%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230a0a0f%22%2C%20%22theme_color%22%3A%20%22%230a0a0f%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2720%27%20fill%3D%27%25230a0a0f%27%2F%3E%3Ctext%20y%3D%2778%27%20x%3D%2712%27%20font-size%3D%2782%27%20font-family%3D%27Georgia%2Cserif%27%20fill%3D%27%2523c9a84c%27%3E%D0%A1%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#22222e;
+  --text:#e8e8f0;--text-muted:#7a7a9a;--text-dim:#4a4a6a;
+  --gold:#c9a84c;--gold-light:#e8c870;--gold-dim:#7a6030;
+  --green:#4caf7a;--red:#e05555;--blue:#5588e0;--purple:#9966cc;
+  --nom-col:#5588e0;--verbe-col:#cc7744;--adj-col:#66aa88;--adv-col:#aa66cc;
+  --radius:12px;--radius-sm:8px;--font-mono:'Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Georgia',serif;min-height:100vh;max-width:500px;margin:0 auto;padding-bottom:30px;}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--bg4);}
+.header-title{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--text-muted);}
+.score-badge{background:var(--bg3);border:1px solid var(--bg4);border-radius:20px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;display:flex;gap:8px;}
+.sc-r{color:var(--green);}.sc-w{color:var(--red);}
+.tabs{display:flex;padding:10px 12px 0;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:8px 14px;border-radius:20px;border:1px solid var(--bg4);background:transparent;color:var(--text-muted);font-family:var(--font-mono);font-size:10px;letter-spacing:1px;cursor:pointer;transition:all .2s;}
+.tab.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold-light);}
+.tab-content{display:none;padding:14px 14px 20px;}
+.tab-content.active{display:block;}
+.home-hero{text-align:center;padding:18px 10px 12px;}
+.home-title{font-size:36px;color:var(--gold-light);letter-spacing:-1px;margin-bottom:4px;}
+.home-sub{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:3px;}
+.section-label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--text-dim);margin-bottom:8px;margin-top:16px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.chip{padding:6px 13px;border-radius:20px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text-muted);font-family:var(--font-mono);font-size:10px;cursor:pointer;transition:all .2s;user-select:none;}
+.chip.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold-light);}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.slider-row span{font-family:var(--font-mono);font-size:12px;color:var(--gold-light);min-width:28px;text-align:right;}
+input[type=range]{flex:1;height:4px;-webkit-appearance:none;background:var(--bg4);border-radius:2px;outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--gold);border-radius:50%;cursor:pointer;}
+.btn-primary{width:100%;padding:16px;background:var(--gold);color:#0a0a0f;font-family:var(--font-mono);font-size:13px;letter-spacing:2px;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;margin-top:12px;transition:opacity .15s;}
+.btn-primary:active{opacity:.8;}
+.btn-secondary{width:100%;padding:12px;background:transparent;color:var(--text-muted);font-family:var(--font-mono);font-size:11px;letter-spacing:1px;border:1px solid var(--bg4);border-radius:var(--radius);cursor:pointer;margin-top:8px;}
+.btn-secondary:active{background:var(--bg3);}
+.btn-danger{width:100%;padding:10px;background:transparent;color:var(--red);font-family:var(--font-mono);font-size:10px;letter-spacing:1px;border:1px solid #441111;border-radius:var(--radius);cursor:pointer;margin-top:8px;}
+/* EXERCISE */
+.ex-screen{padding:12px 14px;}
+.progress-bar{height:2px;background:var(--bg4);border-radius:1px;margin-bottom:12px;}
+.progress-fill{height:100%;background:var(--gold);border-radius:1px;transition:width .3s;}
+.ex-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.ex-type-badge{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;padding:4px 10px;border-radius:12px;border:1px solid var(--bg4);color:var(--text-muted);background:var(--bg3);}
+.ex-type-badge.ver{border-color:#334466;color:var(--nom-col);background:#111828;}
+.ex-type-badge.th{border-color:#443322;color:var(--verbe-col);background:#1a1208;}
+.ex-type-badge.phr{border-color:#1a3322;color:var(--green);background:#0a1810;}
+.cat-badge{display:inline-block;font-family:var(--font-mono);font-size:9px;padding:3px 8px;border-radius:10px;margin-right:5px;margin-bottom:8px;}
+.cat-nom{background:#1a2540;border:1px solid var(--nom-col);color:var(--nom-col);}
+.cat-verbe{background:#2a1a0a;border:1px solid var(--verbe-col);color:var(--verbe-col);}
+.cat-adj{background:#0a2018;border:1px solid var(--adj-col);color:var(--adj-col);}
+.cat-adv{background:#1a0a28;border:1px solid var(--adv-col);color:var(--adv-col);}
+.genre-badge{display:inline-block;font-family:var(--font-mono);font-size:9px;padding:3px 7px;border-radius:8px;background:var(--bg4);color:var(--text-dim);}
+/* QUESTION CARD */
+.q-card{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius);padding:18px;margin-bottom:12px;}
+.mot-ru{font-size:36px;font-weight:bold;color:var(--gold-light);margin:6px 0 4px;line-height:1.2;}
+.mot-fr{font-size:16px;color:var(--text-muted);font-style:italic;margin-bottom:6px;}
+.q-label{font-size:15px;color:var(--text);margin-top:8px;line-height:1.6;font-weight:500;}
+.q-label strong{color:var(--gold-light);}
+.person-tag{display:inline-block;font-family:var(--font-mono);font-size:12px;padding:5px 12px;border-radius:10px;background:var(--bg3);color:var(--gold);border:1px solid var(--gold-dim);margin-top:8px;}
+.phrase-ru{font-size:22px;font-weight:bold;color:var(--text);margin:8px 0 4px;line-height:1.4;}
+.phrase-fr{font-size:14px;color:var(--text-muted);font-style:italic;margin-bottom:8px;}
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.opt-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;text-align:left;width:100%;color:var(--text);font-size:14px;font-family:'Georgia',serif;}
+.opt-btn:active{background:var(--bg3);}
+.opt-letter{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);min-width:18px;}
+.opt-btn.correct{background:#0d2a1a;border-color:var(--green);color:var(--green);}
+.opt-btn.wrong{background:#2a0d0d;border-color:var(--red);color:var(--red);}
+.opt-btn.reveal{background:#1a2010;border-color:var(--gold);color:var(--gold-light);}
+.opt-btn:disabled{cursor:default;}
+/* INPUT */
+.input-zone{margin-bottom:10px;}
+.text-input{width:100%;padding:14px;background:var(--bg2);border:1.5px solid var(--bg4);border-radius:var(--radius-sm);color:var(--text);font-size:16px;font-family:'Georgia',serif;outline:none;transition:border-color .2s;}
+.text-input:focus{border-color:var(--gold);}
+.text-input.correct{border-color:var(--green);background:#0d1a12;}
+.text-input.wrong{border-color:var(--red);background:#1a0d0d;}
+/* FEEDBACK */
+.feedback{border-radius:var(--radius);padding:14px;margin-bottom:10px;border:1px solid var(--bg4);}
+.feedback.correct-fb{background:#0a1e12;border-color:#1a4a28;}
+.feedback.wrong-fb{background:#1a0a0a;border-color:#4a1a1a;}
+.fb-title{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;margin-bottom:8px;}
+.fb-title.ok{color:var(--green);}.fb-title.ko{color:var(--red);}
+.fb-body{font-size:13px;color:var(--text-muted);margin-bottom:4px;line-height:1.5;}
+.fb-body strong{color:var(--text);}
+.fb-note{font-size:11px;color:var(--text-dim);font-style:italic;margin-top:6px;}
+/* STREAK */
+.streak-bar{display:flex;gap:4px;margin-bottom:10px;}
+.s-dot{width:8px;height:8px;border-radius:50%;background:var(--bg4);}
+.s-dot.ok{background:var(--green);}.s-dot.ko{background:var(--red);}
+/* CHRONO */
+.chrono-wrap{margin-bottom:10px;}
+.chrono-bar-bg{height:3px;background:var(--bg4);border-radius:2px;}
+.chrono-bar{height:100%;border-radius:2px;transition:width 1s linear;}
+.chrono-num{font-family:var(--font-mono);font-size:10px;text-align:right;margin-top:2px;}
+/* RESULT */
+.result-screen{padding:30px 20px;text-align:center;}
+.result-pct{font-size:72px;font-weight:bold;color:var(--gold-light);line-height:1;}
+.result-label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--text-dim);margin-top:4px;margin-bottom:20px;}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.stat-box{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius-sm);padding:14px;}
+.stat-num{font-size:28px;font-weight:bold;}
+.stat-num.ok{color:var(--green);}.stat-num.ko{color:var(--red);}
+.stat-lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--text-dim);margin-top:4px;}
+/* STATS */
+.stats-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.stats-lbl{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);min-width:70px;}
+.stats-bar-wrap{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.stats-bar-fill{height:100%;border-radius:3px;transition:width .5s;}
+.stats-pct{font-family:var(--font-mono);font-size:9px;color:var(--text-dim);min-width:32px;text-align:right;}
+/* ERRORS */
+.error-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg4);}
+.error-mot{font-size:18px;color:var(--text);}
+.error-meta{font-size:12px;color:var(--text-dim);margin-top:2px;font-style:italic;}
+.error-count{font-family:var(--font-mono);font-size:11px;color:var(--red);}
+.err-badge{background:#441111;color:var(--red);border-radius:50%;width:18px;height:18px;display:none;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:9px;margin-left:4px;}
+/* PHRASES TAB */
+.phrase-item{padding:12px 0;border-bottom:1px solid var(--bg4);}
+.phrase-ru-small{font-size:15px;color:var(--text);margin-bottom:3px;}
+.phrase-fr-small{font-size:12px;color:var(--text-muted);font-style:italic;}
+.diff-badge{display:inline-block;font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:8px;margin-left:6px;}
+.diff-1{background:#0a1a0a;color:var(--green);border:1px solid #1a4a1a;}
+.diff-2{background:#1a1000;color:var(--gold);border:1px solid #4a3000;}
+.diff-3{background:#1a0a0a;color:var(--red);border:1px solid #4a1a1a;}
+/* MISC */
+.rule-box{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;}
+.rule-title{font-family:var(--font-mono);font-size:10px;letter-spacing:1px;color:var(--gold);margin-bottom:8px;}
+.rule-body{font-size:12px;color:var(--text-muted);line-height:1.7;}
+.rule-body .ru{color:var(--gold-light);}
+.rule-body em{color:var(--text);font-style:normal;}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#0d2a1a;border:1px solid var(--green);color:var(--green);font-family:var(--font-mono);font-size:10px;letter-spacing:1px;padding:10px 18px;border-radius:20px;z-index:100;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;pointer-events:auto;}
+.hidden{display:none!important;}
+.empty-state{text-align:center;color:var(--text-dim);font-size:13px;padding:30px 20px;line-height:1.8;}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="homeScreen">
+  <div class="header">
+    <div class="header-title">РУССКИЙ · VOCABULAIRE</div>
+    <div class="score-badge"><span class="sc-r">✓ <span id="scoreRight">0</span></span><span>·</span><span class="sc-w">✗ <span id="scoreWrong">0</span></span></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('tabPrat',this)">PRATIQUER</div>
+    <div class="tab" onclick="switchTab('tabPhrases',this)">PHRASES</div>
+    <div class="tab" onclick="switchTab('tabErr',this)">ERREURS <span class="err-badge" id="errBadge"></span></div>
+    <div class="tab" onclick="switchTab('tabStat',this)">STATS</div>
+    <div class="tab" onclick="switchTab('tabInst',this)">📱</div>
+  </div>
+
+  <div id="tabPrat" class="tab-content active">
+    <div class="home-hero">
+      <div class="home-title">Слова</div>
+      <div class="home-sub">495 MOTS · 200 PHRASES</div>
+    </div>
+
+    <div class="section-label">NOMBRE DE QUESTIONS</div>
+    <div class="slider-row">
+      <input type="range" id="numQ" min="5" max="30" value="10" oninput="document.getElementById('numQV').textContent=this.value">
+      <span id="numQV">10</span>
+    </div>
+
+    <div class="section-label">MODE</div>
+    <div class="chips">
+      <div class="chip" id="chipSRS" onclick="toggleMode('srs',this)">🧠 Répétition espacée</div>
+      <div class="chip" id="chipChrono" onclick="toggleMode('chrono',this)">⏱ Chrono</div>
+    </div>
+
+    <div class="section-label">TYPE D'EXERCICE</div>
+    <div class="chips">
+      <div class="chip active" data-f="ex" data-v="qcm_ver" onclick="toggleFilter(this)">QCM ru→fr</div>
+      <div class="chip active" data-f="ex" data-v="qcm_th" onclick="toggleFilter(this)">QCM fr→ru</div>
+      <div class="chip active" data-f="ex" data-v="compl_ver" onclick="toggleFilter(this)">Complétion ru→fr</div>
+      <div class="chip active" data-f="ex" data-v="compl_th" onclick="toggleFilter(this)">Complétion fr→ru</div>
+      <div class="chip active" data-f="ex" data-v="phrase" onclick="toggleFilter(this)">Phrase</div>
+    </div>
+
+    <div class="section-label">CATÉGORIE</div>
+    <div class="chips">
+      <div class="chip active" data-f="cat" data-v="nom" onclick="toggleFilter(this)">Noms</div>
+      <div class="chip active" data-f="cat" data-v="verbe" onclick="toggleFilter(this)">Verbes</div>
+      <div class="chip active" data-f="cat" data-v="adj" onclick="toggleFilter(this)">Adjectifs</div>
+      <div class="chip active" data-f="cat" data-v="adv" onclick="toggleFilter(this)">Adverbes</div>
+    </div>
+
+    <button class="btn-primary" onclick="startSession(false)">COMMENCER →</button>
+    <button class="btn-secondary" onclick="startSession(false,'phrases_only')">💬 PHRASES SEULEMENT →</button>
+    <button class="btn-secondary" onclick="startSession(true)" id="reviewBtn" style="display:none">🔁 RÉVISER ERREURS →</button>
+  </div>
+
+  <div id="tabPhrases" class="tab-content">
+    <div id="phrasesContent"></div>
+  </div>
+
+  <div id="tabErr" class="tab-content">
+    <div id="errContent"><div class="empty-state">🎉 Aucune erreur !<br>Continue à t'entraîner.</div></div>
+  </div>
+
+  <div id="tabStat" class="tab-content">
+    <div id="statContent"><div class="empty-state">Lance une session<br>pour voir tes stats.</div></div>
+  </div>
+
+  <div id="tabInst" class="tab-content">
+    <div class="section-label">INSTALLER</div>
+    <div class="rule-box"><div class="rule-title">ANDROID (CHROME)</div><div class="rule-body">⋮ Menu → "Ajouter à l'écran d'accueil"</div></div>
+    <div class="rule-box"><div class="rule-title">IOS (SAFARI)</div><div class="rule-body">Partager → "Sur l'écran d'accueil"</div></div>
+    <div class="rule-box"><div class="rule-title">LÉGENDE DES CATÉGORIES</div>
+      <div class="rule-body">
+        <span class="cat-badge cat-nom">NOM</span> nom (м/ж/н)<br>
+        <span class="cat-badge cat-verbe">VERBE</span> infinitif<br>
+        <span class="cat-badge cat-adj">ADJ.</span> masc. nominatif<br>
+        <span class="cat-badge cat-adv">ADV.</span> adverbe
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="exportData()">⬇ Exporter mes données</button>
+    <button class="btn-secondary" onclick="document.getElementById('importFile').click()">⬆ Importer</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    <button class="btn-danger" onclick="resetStats()">↺ Réinitialiser</button>
+  </div>
+</div>
+
+<!-- EXERCISE SCREEN -->
+<div id="exScreen" class="hidden">
+  <div class="header">
+    <div class="header-title">РУССКИЙ · VOCABULAIRE</div>
+    <div class="score-badge"><span class="sc-r">✓ <span id="exR">0</span></span><span>·</span><span class="sc-w">✗ <span id="exW">0</span></span></div>
+  </div>
+  <div class="ex-screen">
+    <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="ex-header">
+      <div class="ex-type-badge" id="exBadge">QCM</div>
+    </div>
+    <div class="chrono-wrap hidden" id="chronoWrap">
+      <div class="chrono-bar-bg"><div class="chrono-bar" id="chronoBar" style="width:100%;background:var(--green)"></div></div>
+      <div class="chrono-num" id="chronoNum">10</div>
+    </div>
+    <div class="streak-bar" id="streakBar"></div>
+    <div id="qCard"></div>
+    <div id="aZone"></div>
+    <div id="fbZone" class="hidden"></div>
+    <button class="btn-primary hidden" id="nextBtn" onclick="nextQ()">SUIVANT →</button>
+    <button class="btn-secondary hidden" id="homeBtn" onclick="goHome()">↩ Accueil</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="hidden result-screen">
+  <div class="result-pct" id="resPct">0%</div>
+  <div class="result-label">SCORE FINAL</div>
+  <div class="result-grid">
+    <div class="stat-box"><div class="stat-num ok" id="resR">0</div><div class="stat-lbl">CORRECTES</div></div>
+    <div class="stat-box"><div class="stat-num ko" id="resW">0</div><div class="stat-lbl">ERREURS</div></div>
+  </div>
+  <div id="resDetails" style="text-align:left;margin-bottom:16px;"></div>
+  <div style="font-family:var(--font-mono);font-size:13px;color:var(--gold-light);margin-bottom:20px;" id="resMsg"></div>
+  <button class="btn-primary" onclick="startSession(false)" style="margin-top:0">REJOUER →</button>
+  <button class="btn-secondary" id="replayErrBtn" style="display:none" onclick="startSession(true)">🔁 RÉVISER ERREURS</button>
+  <button class="btn-secondary" onclick="goHome()">↩ Accueil</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DONNÉES
+// ══════════════════════════════════════════════════════
+const MOTS = [{"ru": "человек", "fr": "personne / homme", "cat": "nom", "genre": "м"}, {"ru": "люди", "fr": "gens / personnes", "cat": "nom", "genre": "мн"}, {"ru": "женщина", "fr": "femme", "cat": "nom", "genre": "ж"}, {"ru": "мужчина", "fr": "homme", "cat": "nom", "genre": "ж"}, {"ru": "ребёнок", "fr": "enfant", "cat": "nom", "genre": "м"}, {"ru": "дети", "fr": "enfants", "cat": "nom", "genre": "мн"}, {"ru": "мать", "fr": "mère", "cat": "nom", "genre": "ж"}, {"ru": "отец", "fr": "père", "cat": "nom", "genre": "м"}, {"ru": "сын", "fr": "fils", "cat": "nom", "genre": "м"}, {"ru": "дочь", "fr": "fille", "cat": "nom", "genre": "ж"}, {"ru": "брат", "fr": "frère", "cat": "nom", "genre": "м"}, {"ru": "сестра", "fr": "sœur", "cat": "nom", "genre": "ж"}, {"ru": "друг", "fr": "ami", "cat": "nom", "genre": "м"}, {"ru": "подруга", "fr": "amie", "cat": "nom", "genre": "ж"}, {"ru": "муж", "fr": "mari", "cat": "nom", "genre": "м"}, {"ru": "жена", "fr": "femme (épouse)", "cat": "nom", "genre": "ж"}, {"ru": "семья", "fr": "famille", "cat": "nom", "genre": "ж"}, {"ru": "бабушка", "fr": "grand-mère", "cat": "nom", "genre": "ж"}, {"ru": "дедушка", "fr": "grand-père", "cat": "nom", "genre": "ж"}, {"ru": "учитель", "fr": "professeur", "cat": "nom", "genre": "ж"}, {"ru": "врач", "fr": "médecin", "cat": "nom", "genre": "м"}, {"ru": "студент", "fr": "étudiant", "cat": "nom", "genre": "м"}, {"ru": "начальник", "fr": "chef / patron", "cat": "nom", "genre": "м"}, {"ru": "сосед", "fr": "voisin", "cat": "nom", "genre": "м"}, {"ru": "товарищ", "fr": "camarade", "cat": "nom", "genre": "м"}, {"ru": "господин", "fr": "monsieur", "cat": "nom", "genre": "м"}, {"ru": "девушка", "fr": "jeune femme / petite amie", "cat": "nom", "genre": "ж"}, {"ru": "парень", "fr": "jeune homme / petit ami", "cat": "nom", "genre": "ж"}, {"ru": "гость", "fr": "invité", "cat": "nom", "genre": "ж"}, {"ru": "президент", "fr": "président", "cat": "nom", "genre": "м"}, {"ru": "голова", "fr": "tête", "cat": "nom", "genre": "ж"}, {"ru": "рука", "fr": "main / bras", "cat": "nom", "genre": "ж"}, {"ru": "нога", "fr": "pied / jambe", "cat": "nom", "genre": "ж"}, {"ru": "глаз", "fr": "œil", "cat": "nom", "genre": "м"}, {"ru": "лицо", "fr": "visage", "cat": "nom", "genre": "н"}, {"ru": "сердце", "fr": "cœur", "cat": "nom", "genre": "н"}, {"ru": "спина", "fr": "dos", "cat": "nom", "genre": "ж"}, {"ru": "рот", "fr": "bouche", "cat": "nom", "genre": "м"}, {"ru": "нос", "fr": "nez", "cat": "nom", "genre": "м"}, {"ru": "ухо", "fr": "oreille", "cat": "nom", "genre": "н"}, {"ru": "волосы", "fr": "cheveux", "cat": "nom", "genre": "мн"}, {"ru": "зуб", "fr": "dent", "cat": "nom", "genre": "м"}, {"ru": "живот", "fr": "ventre", "cat": "nom", "genre": "м"}, {"ru": "кровь", "fr": "sang", "cat": "nom", "genre": "ж"}, {"ru": "тело", "fr": "corps", "cat": "nom", "genre": "н"}, {"ru": "дом", "fr": "maison / immeuble", "cat": "nom", "genre": "м"}, {"ru": "квартира", "fr": "appartement", "cat": "nom", "genre": "ж"}, {"ru": "комната", "fr": "chambre / pièce", "cat": "nom", "genre": "ж"}, {"ru": "дверь", "fr": "porte", "cat": "nom", "genre": "ж"}, {"ru": "окно", "fr": "fenêtre", "cat": "nom", "genre": "н"}, {"ru": "стол", "fr": "table", "cat": "nom", "genre": "м"}, {"ru": "стул", "fr": "chaise", "cat": "nom", "genre": "м"}, {"ru": "кровать", "fr": "lit", "cat": "nom", "genre": "ж"}, {"ru": "диван", "fr": "canapé", "cat": "nom", "genre": "м"}, {"ru": "кухня", "fr": "cuisine", "cat": "nom", "genre": "ж"}, {"ru": "ванная", "fr": "salle de bain", "cat": "nom", "genre": "ж"}, {"ru": "пол", "fr": "sol / plancher", "cat": "nom", "genre": "м"}, {"ru": "потолок", "fr": "plafond", "cat": "nom", "genre": "м"}, {"ru": "стена", "fr": "mur", "cat": "nom", "genre": "ж"}, {"ru": "ключ", "fr": "clé", "cat": "nom", "genre": "м"}, {"ru": "телефон", "fr": "téléphone", "cat": "nom", "genre": "м"}, {"ru": "компьютер", "fr": "ordinateur", "cat": "nom", "genre": "м"}, {"ru": "книга", "fr": "livre", "cat": "nom", "genre": "ж"}, {"ru": "деньги", "fr": "argent", "cat": "nom", "genre": "мн"}, {"ru": "сумка", "fr": "sac", "cat": "nom", "genre": "ж"}, {"ru": "одежда", "fr": "vêtements", "cat": "nom", "genre": "ж"}, {"ru": "обувь", "fr": "chaussures", "cat": "nom", "genre": "ж"}, {"ru": "зеркало", "fr": "miroir", "cat": "nom", "genre": "н"}, {"ru": "лампа", "fr": "lampe", "cat": "nom", "genre": "ж"}, {"ru": "холодильник", "fr": "réfrigérateur", "cat": "nom", "genre": "м"}, {"ru": "еда", "fr": "nourriture", "cat": "nom", "genre": "ж"}, {"ru": "хлеб", "fr": "pain", "cat": "nom", "genre": "м"}, {"ru": "вода", "fr": "eau", "cat": "nom", "genre": "ж"}, {"ru": "молоко", "fr": "lait", "cat": "nom", "genre": "н"}, {"ru": "чай", "fr": "thé", "cat": "nom", "genre": "м"}, {"ru": "кофе", "fr": "café", "cat": "nom", "genre": "н"}, {"ru": "суп", "fr": "soupe", "cat": "nom", "genre": "м"}, {"ru": "мясо", "fr": "viande", "cat": "nom", "genre": "н"}, {"ru": "рыба", "fr": "poisson", "cat": "nom", "genre": "ж"}, {"ru": "овощи", "fr": "légumes", "cat": "nom", "genre": "мн"}, {"ru": "фрукты", "fr": "fruits", "cat": "nom", "genre": "мн"}, {"ru": "яблоко", "fr": "pomme", "cat": "nom", "genre": "н"}, {"ru": "сыр", "fr": "fromage", "cat": "nom", "genre": "м"}, {"ru": "яйцо", "fr": "œuf", "cat": "nom", "genre": "н"}, {"ru": "масло", "fr": "beurre / huile", "cat": "nom", "genre": "н"}, {"ru": "сахар", "fr": "sucre", "cat": "nom", "genre": "м"}, {"ru": "соль", "fr": "sel", "cat": "nom", "genre": "ж"}, {"ru": "вино", "fr": "vin", "cat": "nom", "genre": "н"}, {"ru": "пиво", "fr": "bière", "cat": "nom", "genre": "н"}, {"ru": "завтрак", "fr": "petit-déjeuner", "cat": "nom", "genre": "м"}, {"ru": "обед", "fr": "déjeuner", "cat": "nom", "genre": "м"}, {"ru": "ужин", "fr": "dîner", "cat": "nom", "genre": "м"}, {"ru": "ресторан", "fr": "restaurant", "cat": "nom", "genre": "м"}, {"ru": "магазин", "fr": "magasin", "cat": "nom", "genre": "м"}, {"ru": "мир", "fr": "monde / paix", "cat": "nom", "genre": "м"}, {"ru": "земля", "fr": "terre", "cat": "nom", "genre": "ж"}, {"ru": "небо", "fr": "ciel", "cat": "nom", "genre": "н"}, {"ru": "солнце", "fr": "soleil", "cat": "nom", "genre": "н"}, {"ru": "луна", "fr": "lune", "cat": "nom", "genre": "ж"}, {"ru": "звезда", "fr": "étoile", "cat": "nom", "genre": "ж"}, {"ru": "море", "fr": "mer", "cat": "nom", "genre": "н"}, {"ru": "река", "fr": "rivière / fleuve", "cat": "nom", "genre": "ж"}, {"ru": "лес", "fr": "forêt", "cat": "nom", "genre": "м"}, {"ru": "гора", "fr": "montagne", "cat": "nom", "genre": "ж"}, {"ru": "дерево", "fr": "arbre", "cat": "nom", "genre": "н"}, {"ru": "цветок", "fr": "fleur", "cat": "nom", "genre": "м"}, {"ru": "животное", "fr": "animal", "cat": "nom", "genre": "н"}, {"ru": "собака", "fr": "chien", "cat": "nom", "genre": "ж"}, {"ru": "кошка", "fr": "chat", "cat": "nom", "genre": "ж"}, {"ru": "птица", "fr": "oiseau", "cat": "nom", "genre": "ж"}, {"ru": "погода", "fr": "météo / temps", "cat": "nom", "genre": "ж"}, {"ru": "снег", "fr": "neige", "cat": "nom", "genre": "м"}, {"ru": "дождь", "fr": "pluie", "cat": "nom", "genre": "м"}, {"ru": "ветер", "fr": "vent", "cat": "nom", "genre": "м"}, {"ru": "время", "fr": "temps", "cat": "nom", "genre": "н"}, {"ru": "год", "fr": "année / an", "cat": "nom", "genre": "м"}, {"ru": "месяц", "fr": "mois", "cat": "nom", "genre": "м"}, {"ru": "неделя", "fr": "semaine", "cat": "nom", "genre": "ж"}, {"ru": "день", "fr": "jour", "cat": "nom", "genre": "ж"}, {"ru": "ночь", "fr": "nuit", "cat": "nom", "genre": "ж"}, {"ru": "утро", "fr": "matin", "cat": "nom", "genre": "н"}, {"ru": "вечер", "fr": "soir", "cat": "nom", "genre": "м"}, {"ru": "час", "fr": "heure", "cat": "nom", "genre": "м"}, {"ru": "минута", "fr": "minute", "cat": "nom", "genre": "ж"}, {"ru": "секунда", "fr": "seconde", "cat": "nom", "genre": "ж"}, {"ru": "понедельник", "fr": "lundi", "cat": "nom", "genre": "м"}, {"ru": "вторник", "fr": "mardi", "cat": "nom", "genre": "м"}, {"ru": "среда", "fr": "mercredi", "cat": "nom", "genre": "ж"}, {"ru": "четверг", "fr": "jeudi", "cat": "nom", "genre": "м"}, {"ru": "пятница", "fr": "vendredi", "cat": "nom", "genre": "ж"}, {"ru": "суббота", "fr": "samedi", "cat": "nom", "genre": "ж"}, {"ru": "воскресенье", "fr": "dimanche", "cat": "nom", "genre": "н"}, {"ru": "сегодня", "fr": "aujourd'hui", "cat": "nom", "genre": ""}, {"ru": "завтра", "fr": "demain", "cat": "nom", "genre": ""}, {"ru": "город", "fr": "ville", "cat": "nom", "genre": "м"}, {"ru": "страна", "fr": "pays", "cat": "nom", "genre": "ж"}, {"ru": "улица", "fr": "rue", "cat": "nom", "genre": "ж"}, {"ru": "площадь", "fr": "place", "cat": "nom", "genre": "ж"}, {"ru": "парк", "fr": "parc", "cat": "nom", "genre": "м"}, {"ru": "школа", "fr": "école", "cat": "nom", "genre": "ж"}, {"ru": "университет", "fr": "université", "cat": "nom", "genre": "м"}, {"ru": "больница", "fr": "hôpital", "cat": "nom", "genre": "ж"}, {"ru": "аптека", "fr": "pharmacie", "cat": "nom", "genre": "ж"}, {"ru": "банк", "fr": "banque", "cat": "nom", "genre": "м"}, {"ru": "почта", "fr": "poste", "cat": "nom", "genre": "ж"}, {"ru": "вокзал", "fr": "gare", "cat": "nom", "genre": "м"}, {"ru": "аэропорт", "fr": "aéroport", "cat": "nom", "genre": "м"}, {"ru": "гостиница", "fr": "hôtel", "cat": "nom", "genre": "ж"}, {"ru": "театр", "fr": "théâtre", "cat": "nom", "genre": "м"}, {"ru": "музей", "fr": "musée", "cat": "nom", "genre": "м"}, {"ru": "церковь", "fr": "église", "cat": "nom", "genre": "ж"}, {"ru": "рынок", "fr": "marché", "cat": "nom", "genre": "м"}, {"ru": "офис", "fr": "bureau", "cat": "nom", "genre": "м"}, {"ru": "завод", "fr": "usine", "cat": "nom", "genre": "м"}, {"ru": "деревня", "fr": "village", "cat": "nom", "genre": "ж"}, {"ru": "дорога", "fr": "route / chemin", "cat": "nom", "genre": "ж"}, {"ru": "мост", "fr": "pont", "cat": "nom", "genre": "м"}, {"ru": "станция", "fr": "station", "cat": "nom", "genre": "ж"}, {"ru": "метро", "fr": "métro", "cat": "nom", "genre": "н"}, {"ru": "машина", "fr": "voiture", "cat": "nom", "genre": "ж"}, {"ru": "автобус", "fr": "bus", "cat": "nom", "genre": "м"}, {"ru": "поезд", "fr": "train", "cat": "nom", "genre": "м"}, {"ru": "самолёт", "fr": "avion", "cat": "nom", "genre": "м"}, {"ru": "корабль", "fr": "bateau", "cat": "nom", "genre": "ж"}, {"ru": "велосипед", "fr": "vélo", "cat": "nom", "genre": "м"}, {"ru": "такси", "fr": "taxi", "cat": "nom", "genre": "м"}, {"ru": "билет", "fr": "billet", "cat": "nom", "genre": "м"}, {"ru": "остановка", "fr": "arrêt", "cat": "nom", "genre": "ж"}, {"ru": "жизнь", "fr": "vie", "cat": "nom", "genre": "ж"}, {"ru": "смерть", "fr": "mort", "cat": "nom", "genre": "ж"}, {"ru": "любовь", "fr": "amour", "cat": "nom", "genre": "ж"}, {"ru": "счастье", "fr": "bonheur", "cat": "nom", "genre": "н"}, {"ru": "здоровье", "fr": "santé", "cat": "nom", "genre": "н"}, {"ru": "работа", "fr": "travail", "cat": "nom", "genre": "ж"}, {"ru": "проблема", "fr": "problème", "cat": "nom", "genre": "ж"}, {"ru": "вопрос", "fr": "question", "cat": "nom", "genre": "м"}, {"ru": "ответ", "fr": "réponse", "cat": "nom", "genre": "м"}, {"ru": "слово", "fr": "mot / parole", "cat": "nom", "genre": "н"}, {"ru": "язык", "fr": "langue", "cat": "nom", "genre": "м"}, {"ru": "имя", "fr": "prénom", "cat": "nom", "genre": "ж"}, {"ru": "история", "fr": "histoire", "cat": "nom", "genre": "ж"}, {"ru": "закон", "fr": "loi", "cat": "nom", "genre": "м"}, {"ru": "право", "fr": "droit", "cat": "nom", "genre": "н"}, {"ru": "власть", "fr": "pouvoir", "cat": "nom", "genre": "ж"}, {"ru": "война", "fr": "guerre", "cat": "nom", "genre": "ж"}, {"ru": "народ", "fr": "peuple", "cat": "nom", "genre": "м"}, {"ru": "общество", "fr": "société", "cat": "nom", "genre": "н"}, {"ru": "культура", "fr": "culture", "cat": "nom", "genre": "ж"}, {"ru": "наука", "fr": "science", "cat": "nom", "genre": "ж"}, {"ru": "искусство", "fr": "art", "cat": "nom", "genre": "н"}, {"ru": "музыка", "fr": "musique", "cat": "nom", "genre": "ж"}, {"ru": "кино", "fr": "cinéma", "cat": "nom", "genre": "н"}, {"ru": "спорт", "fr": "sport", "cat": "nom", "genre": "м"}, {"ru": "игра", "fr": "jeu", "cat": "nom", "genre": "ж"}, {"ru": "новость", "fr": "nouvelle", "cat": "nom", "genre": "ж"}, {"ru": "газета", "fr": "journal", "cat": "nom", "genre": "ж"}, {"ru": "письмо", "fr": "lettre", "cat": "nom", "genre": "н"}, {"ru": "сообщение", "fr": "message", "cat": "nom", "genre": "н"}, {"ru": "встреча", "fr": "rencontre / réunion", "cat": "nom", "genre": "ж"}, {"ru": "праздник", "fr": "fête", "cat": "nom", "genre": "м"}, {"ru": "подарок", "fr": "cadeau", "cat": "nom", "genre": "м"}, {"ru": "цена", "fr": "prix", "cat": "nom", "genre": "ж"}, {"ru": "качество", "fr": "qualité", "cat": "nom", "genre": "н"}, {"ru": "размер", "fr": "taille", "cat": "nom", "genre": "м"}, {"ru": "цвет", "fr": "couleur", "cat": "nom", "genre": "м"}, {"ru": "форма", "fr": "forme", "cat": "nom", "genre": "ж"}, {"ru": "место", "fr": "endroit / place", "cat": "nom", "genre": "н"}, {"ru": "часть", "fr": "partie", "cat": "nom", "genre": "ж"}, {"ru": "начало", "fr": "début", "cat": "nom", "genre": "н"}, {"ru": "конец", "fr": "fin", "cat": "nom", "genre": "м"}, {"ru": "результат", "fr": "résultat", "cat": "nom", "genre": "м"}, {"ru": "пример", "fr": "exemple", "cat": "nom", "genre": "м"}, {"ru": "план", "fr": "plan", "cat": "nom", "genre": "м"}, {"ru": "идея", "fr": "idée", "cat": "nom", "genre": "ж"}, {"ru": "мысль", "fr": "pensée", "cat": "nom", "genre": "ж"}, {"ru": "мнение", "fr": "opinion", "cat": "nom", "genre": "н"}, {"ru": "решение", "fr": "décision", "cat": "nom", "genre": "н"}, {"ru": "условие", "fr": "condition", "cat": "nom", "genre": "н"}, {"ru": "возможность", "fr": "possibilité", "cat": "nom", "genre": "ж"}, {"ru": "необходимость", "fr": "nécessité", "cat": "nom", "genre": "ж"}, {"ru": "причина", "fr": "raison / cause", "cat": "nom", "genre": "ж"}, {"ru": "цель", "fr": "but", "cat": "nom", "genre": "ж"}, {"ru": "смысл", "fr": "sens", "cat": "nom", "genre": "м"}, {"ru": "факт", "fr": "fait", "cat": "nom", "genre": "м"}, {"ru": "случай", "fr": "cas / occasion", "cat": "nom", "genre": "м"}, {"ru": "ситуация", "fr": "situation", "cat": "nom", "genre": "ж"}, {"ru": "система", "fr": "système", "cat": "nom", "genre": "ж"}, {"ru": "процесс", "fr": "processus", "cat": "nom", "genre": "м"}, {"ru": "движение", "fr": "mouvement", "cat": "nom", "genre": "н"}, {"ru": "изменение", "fr": "changement", "cat": "nom", "genre": "н"}, {"ru": "развитие", "fr": "développement", "cat": "nom", "genre": "н"}, {"ru": "отношение", "fr": "relation", "cat": "nom", "genre": "н"}, {"ru": "связь", "fr": "lien / connexion", "cat": "nom", "genre": "ж"}, {"ru": "сила", "fr": "force", "cat": "nom", "genre": "ж"}, {"ru": "помощь", "fr": "aide", "cat": "nom", "genre": "ж"}, {"ru": "опыт", "fr": "expérience", "cat": "nom", "genre": "м"}, {"ru": "знание", "fr": "savoir", "cat": "nom", "genre": "н"}, {"ru": "образование", "fr": "éducation", "cat": "nom", "genre": "н"}, {"ru": "информация", "fr": "information", "cat": "nom", "genre": "ж"}, {"ru": "программа", "fr": "programme", "cat": "nom", "genre": "ж"}, {"ru": "проект", "fr": "projet", "cat": "nom", "genre": "м"}, {"ru": "задача", "fr": "tâche", "cat": "nom", "genre": "ж"}, {"ru": "успех", "fr": "succès", "cat": "nom", "genre": "м"}, {"ru": "ошибка", "fr": "erreur", "cat": "nom", "genre": "ж"}, {"ru": "страх", "fr": "peur", "cat": "nom", "genre": "м"}, {"ru": "радость", "fr": "joie", "cat": "nom", "genre": "ж"}, {"ru": "горе", "fr": "chagrin", "cat": "nom", "genre": "н"}, {"ru": "боль", "fr": "douleur", "cat": "nom", "genre": "ж"}, {"ru": "усталость", "fr": "fatigue", "cat": "nom", "genre": "ж"}, {"ru": "интерес", "fr": "intérêt", "cat": "nom", "genre": "м"}, {"ru": "желание", "fr": "désir", "cat": "nom", "genre": "н"}, {"ru": "надежда", "fr": "espoir", "cat": "nom", "genre": "ж"}, {"ru": "мечта", "fr": "rêve", "cat": "nom", "genre": "ж"}, {"ru": "память", "fr": "mémoire", "cat": "nom", "genre": "ж"}, {"ru": "внимание", "fr": "attention", "cat": "nom", "genre": "н"}, {"ru": "характер", "fr": "caractère", "cat": "nom", "genre": "м"}, {"ru": "поведение", "fr": "comportement", "cat": "nom", "genre": "н"}, {"ru": "судьба", "fr": "destin", "cat": "nom", "genre": "ж"}, {"ru": "природа", "fr": "nature", "cat": "nom", "genre": "ж"}, {"ru": "вещь", "fr": "chose / objet", "cat": "nom", "genre": "ж"}, {"ru": "материал", "fr": "matériau", "cat": "nom", "genre": "м"}, {"ru": "продукт", "fr": "produit", "cat": "nom", "genre": "м"}, {"ru": "товар", "fr": "marchandise", "cat": "nom", "genre": "м"}, {"ru": "услуга", "fr": "service", "cat": "nom", "genre": "ж"}, {"ru": "договор", "fr": "contrat", "cat": "nom", "genre": "м"}, {"ru": "документ", "fr": "document", "cat": "nom", "genre": "м"}, {"ru": "список", "fr": "liste", "cat": "nom", "genre": "м"}, {"ru": "текст", "fr": "texte", "cat": "nom", "genre": "м"}, {"ru": "страница", "fr": "page", "cat": "nom", "genre": "ж"}, {"ru": "глава", "fr": "chapitre", "cat": "nom", "genre": "ж"}, {"ru": "вид", "fr": "vue / type", "cat": "nom", "genre": "м"}, {"ru": "тип", "fr": "type", "cat": "nom", "genre": "м"}, {"ru": "уровень", "fr": "niveau", "cat": "nom", "genre": "ж"}, {"ru": "степень", "fr": "degré", "cat": "nom", "genre": "ж"}, {"ru": "порядок", "fr": "ordre", "cat": "nom", "genre": "м"}, {"ru": "правило", "fr": "règle", "cat": "nom", "genre": "н"}, {"ru": "способ", "fr": "façon / moyen", "cat": "nom", "genre": "м"}, {"ru": "метод", "fr": "méthode", "cat": "nom", "genre": "м"}, {"ru": "принцип", "fr": "principe", "cat": "nom", "genre": "м"}, {"ru": "граница", "fr": "frontière", "cat": "nom", "genre": "ж"}, {"ru": "центр", "fr": "centre", "cat": "nom", "genre": "м"}, {"ru": "сторона", "fr": "côté", "cat": "nom", "genre": "ж"}, {"ru": "направление", "fr": "direction", "cat": "nom", "genre": "н"}, {"ru": "расстояние", "fr": "distance", "cat": "nom", "genre": "н"}, {"ru": "пространство", "fr": "espace", "cat": "nom", "genre": "н"}, {"ru": "воздух", "fr": "air", "cat": "nom", "genre": "м"}, {"ru": "огонь", "fr": "feu", "cat": "nom", "genre": "ж"}, {"ru": "свет", "fr": "lumière", "cat": "nom", "genre": "м"}, {"ru": "тень", "fr": "ombre", "cat": "nom", "genre": "ж"}, {"ru": "звук", "fr": "son", "cat": "nom", "genre": "м"}, {"ru": "голос", "fr": "voix", "cat": "nom", "genre": "м"}, {"ru": "цифра", "fr": "chiffre", "cat": "nom", "genre": "ж"}, {"ru": "число", "fr": "nombre", "cat": "nom", "genre": "н"}, {"ru": "сумма", "fr": "somme", "cat": "nom", "genre": "ж"}, {"ru": "половина", "fr": "moitié", "cat": "nom", "genre": "ж"}, {"ru": "быть", "fr": "être", "cat": "verbe"}, {"ru": "стать", "fr": "devenir", "cat": "verbe"}, {"ru": "говорить", "fr": "parler", "cat": "verbe"}, {"ru": "сказать", "fr": "dire", "cat": "verbe"}, {"ru": "знать", "fr": "savoir / connaître", "cat": "verbe"}, {"ru": "думать", "fr": "penser", "cat": "verbe"}, {"ru": "хотеть", "fr": "vouloir", "cat": "verbe"}, {"ru": "мочь", "fr": "pouvoir", "cat": "verbe"}, {"ru": "делать", "fr": "faire", "cat": "verbe"}, {"ru": "идти", "fr": "aller (à pied)", "cat": "verbe"}, {"ru": "ехать", "fr": "aller (en véhicule)", "cat": "verbe"}, {"ru": "работать", "fr": "travailler", "cat": "verbe"}, {"ru": "жить", "fr": "vivre", "cat": "verbe"}, {"ru": "видеть", "fr": "voir", "cat": "verbe"}, {"ru": "смотреть", "fr": "regarder", "cat": "verbe"}, {"ru": "слышать", "fr": "entendre", "cat": "verbe"}, {"ru": "слушать", "fr": "écouter", "cat": "verbe"}, {"ru": "читать", "fr": "lire", "cat": "verbe"}, {"ru": "писать", "fr": "écrire", "cat": "verbe"}, {"ru": "понимать", "fr": "comprendre", "cat": "verbe"}, {"ru": "любить", "fr": "aimer", "cat": "verbe"}, {"ru": "давать", "fr": "donner", "cat": "verbe"}, {"ru": "брать", "fr": "prendre", "cat": "verbe"}, {"ru": "находить", "fr": "trouver", "cat": "verbe"}, {"ru": "ждать", "fr": "attendre", "cat": "verbe"}, {"ru": "начинать", "fr": "commencer", "cat": "verbe"}, {"ru": "заканчивать", "fr": "finir", "cat": "verbe"}, {"ru": "помогать", "fr": "aider", "cat": "verbe"}, {"ru": "спрашивать", "fr": "demander", "cat": "verbe"}, {"ru": "отвечать", "fr": "répondre", "cat": "verbe"}, {"ru": "играть", "fr": "jouer", "cat": "verbe"}, {"ru": "учиться", "fr": "étudier", "cat": "verbe"}, {"ru": "учить", "fr": "apprendre / enseigner", "cat": "verbe"}, {"ru": "открывать", "fr": "ouvrir", "cat": "verbe"}, {"ru": "закрывать", "fr": "fermer", "cat": "verbe"}, {"ru": "покупать", "fr": "acheter", "cat": "verbe"}, {"ru": "продавать", "fr": "vendre", "cat": "verbe"}, {"ru": "платить", "fr": "payer", "cat": "verbe"}, {"ru": "получать", "fr": "recevoir", "cat": "verbe"}, {"ru": "посылать", "fr": "envoyer", "cat": "verbe"}, {"ru": "звонить", "fr": "téléphoner", "cat": "verbe"}, {"ru": "приходить", "fr": "venir / arriver", "cat": "verbe"}, {"ru": "уходить", "fr": "partir / s'en aller", "cat": "verbe"}, {"ru": "возвращаться", "fr": "revenir", "cat": "verbe"}, {"ru": "спать", "fr": "dormir", "cat": "verbe"}, {"ru": "есть", "fr": "manger", "cat": "verbe"}, {"ru": "пить", "fr": "boire", "cat": "verbe"}, {"ru": "готовить", "fr": "préparer / cuisiner", "cat": "verbe"}, {"ru": "строить", "fr": "construire", "cat": "verbe"}, {"ru": "создавать", "fr": "créer", "cat": "verbe"}, {"ru": "решать", "fr": "décider", "cat": "verbe"}, {"ru": "выбирать", "fr": "choisir", "cat": "verbe"}, {"ru": "изменять", "fr": "changer", "cat": "verbe"}, {"ru": "использовать", "fr": "utiliser", "cat": "verbe"}, {"ru": "нужен", "fr": "avoir besoin", "cat": "verbe"}, {"ru": "стоить", "fr": "coûter", "cat": "verbe"}, {"ru": "называться", "fr": "s'appeler", "cat": "verbe"}, {"ru": "существовать", "fr": "exister", "cat": "verbe"}, {"ru": "казаться", "fr": "sembler", "cat": "verbe"}, {"ru": "оставаться", "fr": "rester", "cat": "verbe"}, {"ru": "появляться", "fr": "apparaître", "cat": "verbe"}, {"ru": "исчезать", "fr": "disparaître", "cat": "verbe"}, {"ru": "расти", "fr": "grandir / pousser", "cat": "verbe"}, {"ru": "падать", "fr": "tomber", "cat": "verbe"}, {"ru": "бежать", "fr": "courir", "cat": "verbe"}, {"ru": "нести", "fr": "porter", "cat": "verbe"}, {"ru": "держать", "fr": "tenir", "cat": "verbe"}, {"ru": "встречать", "fr": "rencontrer", "cat": "verbe"}, {"ru": "забывать", "fr": "oublier", "cat": "verbe"}, {"ru": "помнить", "fr": "se souvenir", "cat": "verbe"}, {"ru": "чувствовать", "fr": "ressentir", "cat": "verbe"}, {"ru": "бояться", "fr": "avoir peur", "cat": "verbe"}, {"ru": "смеяться", "fr": "rire", "cat": "verbe"}, {"ru": "плакать", "fr": "pleurer", "cat": "verbe"}, {"ru": "надеяться", "fr": "espérer", "cat": "verbe"}, {"ru": "большой", "fr": "grand", "cat": "adj"}, {"ru": "маленький", "fr": "petit", "cat": "adj"}, {"ru": "новый", "fr": "nouveau", "cat": "adj"}, {"ru": "старый", "fr": "vieux", "cat": "adj"}, {"ru": "хороший", "fr": "bon / bien", "cat": "adj"}, {"ru": "плохой", "fr": "mauvais", "cat": "adj"}, {"ru": "красивый", "fr": "beau", "cat": "adj"}, {"ru": "некрасивый", "fr": "laid", "cat": "adj"}, {"ru": "умный", "fr": "intelligent", "cat": "adj"}, {"ru": "глупый", "fr": "stupide", "cat": "adj"}, {"ru": "молодой", "fr": "jeune", "cat": "adj"}, {"ru": "старший", "fr": "aîné / plus âgé", "cat": "adj"}, {"ru": "высокий", "fr": "grand (taille) / haut", "cat": "adj"}, {"ru": "низкий", "fr": "bas / petit (taille)", "cat": "adj"}, {"ru": "длинный", "fr": "long", "cat": "adj"}, {"ru": "короткий", "fr": "court", "cat": "adj"}, {"ru": "широкий", "fr": "large", "cat": "adj"}, {"ru": "узкий", "fr": "étroit", "cat": "adj"}, {"ru": "быстрый", "fr": "rapide", "cat": "adj"}, {"ru": "медленный", "fr": "lent", "cat": "adj"}, {"ru": "сильный", "fr": "fort", "cat": "adj"}, {"ru": "слабый", "fr": "faible", "cat": "adj"}, {"ru": "лёгкий", "fr": "léger / facile", "cat": "adj"}, {"ru": "тяжёлый", "fr": "lourd / difficile", "cat": "adj"}, {"ru": "дорогой", "fr": "cher", "cat": "adj"}, {"ru": "дешёвый", "fr": "bon marché", "cat": "adj"}, {"ru": "богатый", "fr": "riche", "cat": "adj"}, {"ru": "бедный", "fr": "pauvre", "cat": "adj"}, {"ru": "важный", "fr": "important", "cat": "adj"}, {"ru": "интересный", "fr": "intéressant", "cat": "adj"}, {"ru": "скучный", "fr": "ennuyeux", "cat": "adj"}, {"ru": "трудный", "fr": "difficile", "cat": "adj"}, {"ru": "простой", "fr": "simple", "cat": "adj"}, {"ru": "сложный", "fr": "complexe", "cat": "adj"}, {"ru": "возможный", "fr": "possible", "cat": "adj"}, {"ru": "необходимый", "fr": "nécessaire", "cat": "adj"}, {"ru": "свободный", "fr": "libre", "cat": "adj"}, {"ru": "занятой", "fr": "occupé", "cat": "adj"}, {"ru": "открытый", "fr": "ouvert", "cat": "adj"}, {"ru": "закрытый", "fr": "fermé", "cat": "adj"}, {"ru": "правый", "fr": "droit / juste", "cat": "adj"}, {"ru": "левый", "fr": "gauche", "cat": "adj"}, {"ru": "первый", "fr": "premier", "cat": "adj"}, {"ru": "последний", "fr": "dernier", "cat": "adj"}, {"ru": "главный", "fr": "principal", "cat": "adj"}, {"ru": "следующий", "fr": "suivant / prochain", "cat": "adj"}, {"ru": "прошлый", "fr": "passé / dernier", "cat": "adj"}, {"ru": "будущий", "fr": "futur", "cat": "adj"}, {"ru": "весь", "fr": "tout", "cat": "adj"}, {"ru": "каждый", "fr": "chaque", "cat": "adj"}, {"ru": "другой", "fr": "autre", "cat": "adj"}, {"ru": "такой", "fr": "tel / pareil", "cat": "adj"}, {"ru": "разный", "fr": "différent / divers", "cat": "adj"}, {"ru": "общий", "fr": "commun / général", "cat": "adj"}, {"ru": "особый", "fr": "particulier / spécial", "cat": "adj"}, {"ru": "известный", "fr": "connu / célèbre", "cat": "adj"}, {"ru": "популярный", "fr": "populaire", "cat": "adj"}, {"ru": "настоящий", "fr": "vrai / actuel", "cat": "adj"}, {"ru": "русский", "fr": "russe", "cat": "adj"}, {"ru": "французский", "fr": "français", "cat": "adj"}, {"ru": "английский", "fr": "anglais", "cat": "adj"}, {"ru": "белый", "fr": "blanc", "cat": "adj"}, {"ru": "чёрный", "fr": "noir", "cat": "adj"}, {"ru": "красный", "fr": "rouge", "cat": "adj"}, {"ru": "синий", "fr": "bleu", "cat": "adj"}, {"ru": "зелёный", "fr": "vert", "cat": "adj"}, {"ru": "жёлтый", "fr": "jaune", "cat": "adj"}, {"ru": "серый", "fr": "gris", "cat": "adj"}, {"ru": "чистый", "fr": "propre", "cat": "adj"}, {"ru": "грязный", "fr": "sale", "cat": "adj"}, {"ru": "горячий", "fr": "chaud", "cat": "adj"}, {"ru": "холодный", "fr": "froid", "cat": "adj"}, {"ru": "тёплый", "fr": "tiède / chaud", "cat": "adj"}, {"ru": "добрый", "fr": "gentil / bon", "cat": "adj"}, {"ru": "злой", "fr": "méchant / en colère", "cat": "adj"}, {"ru": "здесь", "fr": "ici", "cat": "adv"}, {"ru": "там", "fr": "là-bas", "cat": "adv"}, {"ru": "сюда", "fr": "ici (vers)", "cat": "adv"}, {"ru": "туда", "fr": "là-bas (vers)", "cat": "adv"}, {"ru": "где", "fr": "où", "cat": "adv"}, {"ru": "куда", "fr": "où (vers)", "cat": "adv"}, {"ru": "откуда", "fr": "d'où", "cat": "adv"}, {"ru": "когда", "fr": "quand", "cat": "adv"}, {"ru": "тогда", "fr": "alors / à ce moment", "cat": "adv"}, {"ru": "сейчас", "fr": "maintenant", "cat": "adv"}, {"ru": "потом", "fr": "ensuite / après", "cat": "adv"}, {"ru": "уже", "fr": "déjà", "cat": "adv"}, {"ru": "ещё", "fr": "encore / toujours", "cat": "adv"}, {"ru": "всегда", "fr": "toujours", "cat": "adv"}, {"ru": "никогда", "fr": "jamais", "cat": "adv"}, {"ru": "часто", "fr": "souvent", "cat": "adv"}, {"ru": "редко", "fr": "rarement", "cat": "adv"}, {"ru": "иногда", "fr": "parfois", "cat": "adv"}, {"ru": "долго", "fr": "longtemps", "cat": "adv"}, {"ru": "скоро", "fr": "bientôt", "cat": "adv"}, {"ru": "быстро", "fr": "vite", "cat": "adv"}, {"ru": "медленно", "fr": "lentement", "cat": "adv"}, {"ru": "хорошо", "fr": "bien", "cat": "adv"}, {"ru": "плохо", "fr": "mal", "cat": "adv"}, {"ru": "очень", "fr": "très", "cat": "adv"}, {"ru": "совсем", "fr": "tout à fait", "cat": "adv"}, {"ru": "немного", "fr": "un peu", "cat": "adv"}, {"ru": "много", "fr": "beaucoup", "cat": "adv"}, {"ru": "мало", "fr": "peu", "cat": "adv"}, {"ru": "почти", "fr": "presque", "cat": "adv"}, {"ru": "только", "fr": "seulement", "cat": "adv"}, {"ru": "тоже", "fr": "aussi", "cat": "adv"}, {"ru": "тут", "fr": "ici", "cat": "adv"}, {"ru": "вместе", "fr": "ensemble", "cat": "adv"}, {"ru": "наконец", "fr": "enfin", "cat": "adv"}, {"ru": "вообще", "fr": "en général / du tout", "cat": "adv"}, {"ru": "конечно", "fr": "bien sûr", "cat": "adv"}, {"ru": "наверное", "fr": "probablement", "cat": "adv"}, {"ru": "может быть", "fr": "peut-être", "cat": "adv"}, {"ru": "почему", "fr": "pourquoi", "cat": "adv"}, {"ru": "зачем", "fr": "dans quel but", "cat": "adv"}, {"ru": "поэтому", "fr": "c'est pourquoi", "cat": "adv"}, {"ru": "как", "fr": "comment", "cat": "adv"}, {"ru": "так", "fr": "ainsi / comme ça", "cat": "adv"}, {"ru": "сколько", "fr": "combien", "cat": "adv"}, {"ru": "слишком", "fr": "trop", "cat": "adv"}, {"ru": "даже", "fr": "même", "cat": "adv"}, {"ru": "просто", "fr": "simplement", "cat": "adv"}, {"ru": "особенно", "fr": "surtout / particulièrement", "cat": "adv"}, {"ru": "вдруг", "fr": "soudain", "cat": "adv"}];
+
+const PHRASES_DATA = [["Меня зовут Анна.", "Je m'appelle Anna.", "имя", 1], ["Мне двадцать лет.", "J'ai vingt ans.", "год", 1], ["Я русский.", "Je suis russe.", "русский", 1], ["Я живу в Париже.", "J'habite à Paris.", "жить", 1], ["Я студент.", "Je suis étudiant.", "студент", 1], ["Я работаю в школе.", "Je travaille à l'école.", "работать", 1], ["Я говорю по-французски.", "Je parle français.", "говорить", 1], ["Я не говорю по-русски.", "Je ne parle pas russe.", "говорить", 1], ["Откуда вы?", "D'où venez-vous ?", "откуда", 1], ["Как вас зовут?", "Comment vous appelez-vous ?", "имя", 1], ["Сколько вам лет?", "Quel âge avez-vous ?", "год", 1], ["Где вы живёте?", "Où habitez-vous ?", "жить", 1], ["Доброе утро!", "Bonjour ! (matin)", "утро", 1], ["Добрый день!", "Bonjour ! (après-midi)", "день", 1], ["Добрый вечер!", "Bonsoir !", "вечер", 1], ["Спокойной ночи!", "Bonne nuit !", "ночь", 1], ["До свидания!", "Au revoir !", "встреча", 1], ["Пока!", "Salut / Ciao !", "встреча", 1], ["Рад вас видеть.", "Content de vous voir.", "видеть", 1], ["Как дела?", "Comment allez-vous ?", "работа", 1], ["Всё хорошо.", "Tout va bien.", "хорошо", 1], ["Спасибо, хорошо.", "Merci, bien.", "хорошо", 1], ["У меня есть брат.", "J'ai un frère.", "брат", 1], ["Моя мать — врач.", "Ma mère est médecin.", "мать", 1], ["Мой отец работает в банке.", "Mon père travaille à la banque.", "отец", 1], ["У него две сестры.", "Il a deux sœurs.", "сестра", 1], ["Моя семья большая.", "Ma famille est grande.", "семья", 1], ["Мои дети учатся в школе.", "Mes enfants vont à l'école.", "дети", 1], ["Муж и жена любят друг друга.", "Le mari et la femme s'aiment.", "муж", 2], ["Дедушка читает газету.", "Grand-père lit le journal.", "дедушка", 1], ["Бабушка готовит суп.", "Grand-mère fait de la soupe.", "бабушка", 1], ["Мой друг живёт в Москве.", "Mon ami habite à Moscou.", "друг", 1], ["Я встаю в семь часов.", "Je me lève à sept heures.", "утро", 1], ["Я завтракаю дома.", "Je prends mon petit-déjeuner à la maison.", "завтрак", 1], ["Я иду на работу.", "Je vais au travail.", "работа", 1], ["Я возвращаюсь домой в шесть.", "Je rentre chez moi à six heures.", "возвращаться", 1], ["Я ужинаю в восемь.", "Je dîne à huit heures.", "ужин", 1], ["Я ложусь спать поздно.", "Je me couche tard.", "спать", 1], ["Каждый день я читаю книги.", "Chaque jour je lis des livres.", "читать", 1], ["По выходным я отдыхаю.", "Le week-end je me repose.", "день", 2], ["Я пью кофе по утрам.", "Je bois du café le matin.", "пить", 1], ["Он смотрит телевизор вечером.", "Il regarde la télé le soir.", "смотреть", 1], ["Мой дом большой.", "Ma maison est grande.", "дом", 1], ["Квартира на третьем этаже.", "L'appartement est au troisième étage.", "квартира", 1], ["В комнате есть стол и стул.", "Dans la chambre il y a une table et une chaise.", "комната", 1], ["Открой окно, пожалуйста!", "Ouvre la fenêtre, s'il te plaît !", "окно", 1], ["Закрой дверь!", "Ferme la porte !", "дверь", 1], ["Ключ лежит на столе.", "La clé est sur la table.", "ключ", 1], ["Я убираю комнату.", "Je range ma chambre.", "комната", 1], ["Она готовит на кухне.", "Elle cuisine dans la cuisine.", "кухня", 1], ["В холодильнике есть молоко.", "Il y a du lait dans le réfrigérateur.", "холодильник", 1], ["Я принимаю душ утром.", "Je prends une douche le matin.", "утро", 1], ["Я хочу есть.", "J'ai faim.", "есть", 1], ["Я хочу пить.", "J'ai soif.", "пить", 1], ["Что вы хотите есть?", "Qu'est-ce que vous voulez manger ?", "есть", 1], ["Принесите меню, пожалуйста.", "Apportez le menu, s'il vous plaît.", "еда", 1], ["Это очень вкусно!", "C'est très bon !", "еда", 1], ["Счёт, пожалуйста.", "L'addition, s'il vous plaît.", "деньги", 1], ["Я не ем мясо.", "Je ne mange pas de viande.", "мясо", 1], ["Хлеб свежий.", "Le pain est frais.", "хлеб", 1], ["Дайте мне стакан воды.", "Donnez-moi un verre d'eau.", "вода", 1], ["Кофе с молоком, пожалуйста.", "Un café au lait, s'il vous plaît.", "кофе", 1], ["Сколько это стоит?", "Combien ça coûte ?", "стоить", 1], ["Это дорого.", "C'est cher.", "дорогой", 1], ["Это дёшево.", "C'est bon marché.", "дешёвый", 1], ["У вас есть это?", "Vous avez ça ?", "вещь", 1], ["Я хочу купить хлеб.", "Je veux acheter du pain.", "покупать", 1], ["Дайте мне, пожалуйста.", "Donnez-moi, s'il vous plaît.", "давать", 1], ["Где магазин?", "Où est le magasin ?", "магазин", 1], ["Магазин закрыт.", "Le magasin est fermé.", "закрытый", 1], ["Я плачу картой.", "Je paye par carte.", "платить", 1], ["У меня нет денег.", "Je n'ai pas d'argent.", "деньги", 1], ["Где остановка автобуса?", "Où est l'arrêt de bus ?", "автобус", 1], ["Как добраться до центра?", "Comment aller au centre ?", "центр", 2], ["Я еду на поезде.", "Je vais en train.", "поезд", 1], ["Билет до Москвы.", "Un billet pour Moscou.", "билет", 1], ["Такси, пожалуйста!", "Un taxi, s'il vous plaît !", "такси", 1], ["Далеко ли это?", "Est-ce que c'est loin ?", "расстояние", 1], ["Это рядом.", "C'est à côté.", "место", 1], ["Прямо, потом направо.", "Tout droit, puis à droite.", "направление", 1], ["Я опоздал.", "Je suis en retard.", "время", 2], ["Поезд опаздывает.", "Le train est en retard.", "поезд", 2], ["Мне плохо.", "Je me sens mal.", "плохо", 1], ["У меня болит голова.", "J'ai mal à la tête.", "голова", 1], ["Мне нужен врач.", "J'ai besoin d'un médecin.", "врач", 1], ["Я болен.", "Je suis malade.", "здоровье", 1], ["У меня температура.", "J'ai de la fièvre.", "здоровье", 1], ["Позвоните в скорую!", "Appelez le SAMU !", "звонить", 1], ["Где аптека?", "Où est la pharmacie ?", "аптека", 1], ["Мне лучше.", "Je me sens mieux.", "здоровье", 1], ["Я устал.", "Je suis fatigué.", "усталость", 1], ["Берегите здоровье!", "Prenez soin de votre santé !", "здоровье", 1], ["Я учусь в университете.", "J'étudie à l'université.", "учиться", 1], ["Я изучаю русский язык.", "J'apprends le russe.", "язык", 1], ["Урок начинается в девять.", "Le cours commence à neuf heures.", "школа", 1], ["Я делаю домашнее задание.", "Je fais mes devoirs.", "делать", 1], ["Экзамен трудный.", "L'examen est difficile.", "трудный", 1], ["Я сдал экзамен.", "J'ai réussi l'examen.", "школа", 2], ["Работа интересная.", "Le travail est intéressant.", "работа", 1], ["У меня встреча в три.", "J'ai une réunion à trois heures.", "встреча", 1], ["Начальник недоволен.", "Le chef n'est pas content.", "начальник", 2], ["Я ищу работу.", "Je cherche un emploi.", "работа", 2], ["Я люблю читать книги.", "J'aime lire des livres.", "книга", 1], ["Ты любишь музыку?", "Tu aimes la musique ?", "музыка", 1], ["Я хожу в кино.", "Je vais au cinéma.", "кино", 1], ["Фильм очень интересный.", "Le film est très intéressant.", "интересный", 1], ["Я занимаюсь спортом.", "Je fais du sport.", "спорт", 1], ["Он играет в футбол.", "Il joue au football.", "играть", 1], ["Мы идём в театр.", "Nous allons au théâtre.", "театр", 1], ["В музее много картин.", "Il y a beaucoup de tableaux au musée.", "музей", 2], ["Я путешествую летом.", "Je voyage en été.", "город", 2], ["Мне нравится эта песня.", "J'aime cette chanson.", "музыка", 1], ["Какая погода сегодня?", "Quel temps fait-il aujourd'hui ?", "погода", 1], ["Сегодня жарко.", "Il fait chaud aujourd'hui.", "погода", 1], ["На улице холодно.", "Il fait froid dehors.", "холодный", 1], ["Идёт дождь.", "Il pleut.", "дождь", 1], ["Идёт снег.", "Il neige.", "снег", 1], ["Светит солнце.", "Le soleil brille.", "солнце", 1], ["Ветер сильный.", "Le vent est fort.", "ветер", 1], ["Завтра будет хорошая погода.", "Demain il fera beau.", "погода", 1], ["Мне нравится лето.", "J'aime l'été.", "время", 1], ["Зима в России холодная.", "L'hiver en Russie est froid.", "время", 1], ["Который час?", "Quelle heure est-il ?", "час", 1], ["Сейчас три часа.", "Il est trois heures.", "час", 1], ["Какое сегодня число?", "Quelle est la date aujourd'hui ?", "число", 1], ["Сегодня понедельник.", "Aujourd'hui c'est lundi.", "понедельник", 1], ["Я родился в мае.", "Je suis né en mai.", "месяц", 1], ["Встреча в пятницу.", "La réunion est vendredi.", "пятница", 1], ["Через неделю.", "Dans une semaine.", "неделя", 1], ["На прошлой неделе.", "La semaine dernière.", "неделя", 1], ["В прошлом году.", "L'année dernière.", "год", 1], ["В следующем году.", "L'année prochaine.", "год", 1], ["Я счастлив.", "Je suis heureux.", "счастье", 1], ["Мне грустно.", "Je suis triste.", "горе", 1], ["Я злюсь.", "Je suis en colère.", "злой", 2], ["Не волнуйся!", "Ne t'inquiète pas !", "страх", 1], ["Я скучаю по тебе.", "Tu me manques.", "время", 2], ["Это меня удивляет.", "Ça m'étonne.", "мнение", 2], ["Мне страшно.", "J'ai peur.", "страх", 1], ["Я влюблён.", "Je suis amoureux.", "любовь", 2], ["Это несправедливо.", "Ce n'est pas juste.", "право", 2], ["Я горжусь тобой.", "Je suis fier de toi.", "счастье", 2], ["Говорите медленнее, пожалуйста.", "Parlez plus lentement, s'il vous plaît.", "медленно", 1], ["Повторите, пожалуйста.", "Répétez, s'il vous plaît.", "слово", 1], ["Я не понимаю.", "Je ne comprends pas.", "понимать", 1], ["Как это по-русски?", "Comment dit-on ça en russe ?", "русский", 1], ["Что это значит?", "Qu'est-ce que ça veut dire ?", "слово", 1], ["Напишите, пожалуйста.", "Écrivez, s'il vous plaît.", "писать", 1], ["Вы говорите по-английски?", "Parlez-vous anglais ?", "английский", 1], ["Извините, я не расслышал.", "Excusez-moi, je n'ai pas entendu.", "слышать", 1], ["Позвоните мне.", "Appelez-moi.", "звонить", 1], ["Я оставлю сообщение.", "Je laisserai un message.", "сообщение", 2], ["Пожалуйста!", "S'il vous plaît / De rien !", "слово", 1], ["Спасибо большое!", "Merci beaucoup !", "слово", 1], ["Не за что!", "De rien !", "слово", 1], ["Извините!", "Excusez-moi !", "слово", 1], ["Простите меня.", "Pardonnez-moi.", "помощь", 1], ["Ничего страшного.", "Ce n'est pas grave.", "страх", 1], ["Добро пожаловать!", "Bienvenue !", "характер", 1], ["С удовольствием!", "Avec plaisir !", "счастье", 1], ["К сожалению, нет.", "Malheureusement non.", "горе", 1], ["Желаю успехов!", "Je vous souhaite du succès !", "успех", 1], ["Помогите мне!", "Aidez-moi !", "помогать", 1], ["Подождите минуту.", "Attendez une minute.", "минута", 1], ["Я не знаю.", "Je ne sais pas.", "знать", 1], ["Я не помню.", "Je ne me souviens pas.", "помнить", 1], ["Это правда.", "C'est vrai.", "слово", 1], ["Это неправда.", "Ce n'est pas vrai.", "слово", 1], ["Конечно!", "Bien sûr !", "конечно", 1], ["Может быть.", "Peut-être.", "может быть", 1], ["Я согласен.", "Je suis d'accord.", "мнение", 1], ["Я не согласен.", "Je ne suis pas d'accord.", "мнение", 1], ["Всё понятно.", "Tout est clair.", "знание", 1], ["Это невозможно.", "C'est impossible.", "возможный", 1], ["Хватит!", "Ça suffit !", "слово", 1], ["Вперёд!", "En avant !", "место", 1], ["Удачи!", "Bonne chance !", "счастье", 1], ["Поздравляю!", "Félicitations !", "праздник", 1], ["С днём рождения!", "Joyeux anniversaire !", "жизнь", 1], ["Счастливого Нового года!", "Bonne année !", "счастье", 1], ["Мне нужна помощь.", "J'ai besoin d'aide.", "помощь", 1], ["Где туалет?", "Où sont les toilettes ?", "место", 1], ["Я хочу спать.", "Je veux dormir.", "спать", 1], ["Сколько времени?", "Quelle heure est-il ?", "время", 1], ["Мне холодно.", "J'ai froid.", "холодный", 1], ["Мне жарко.", "J'ai chaud.", "погода", 1], ["Налево или направо?", "À gauche ou à droite ?", "направление", 1], ["Я потерялся.", "Je me suis perdu.", "место", 2], ["Красивый город!", "Belle ville !", "красивый", 1], ["Это моя первая поездка.", "C'est mon premier voyage.", "первый", 1], ["Я очень рад.", "Je suis très content.", "радость", 1], ["Это трудно.", "C'est difficile.", "трудный", 1], ["Это легко.", "C'est facile.", "лёгкий", 1], ["Я читаю каждый день.", "Je lis chaque jour.", "читать", 1], ["Она очень умная.", "Elle est très intelligente.", "умный", 1], ["Мальчик играет.", "Le garçon joue.", "играть", 1], ["Кошка спит.", "Le chat dort.", "спать", 1], ["Собака большая.", "Le chien est grand.", "большой", 1], ["Река широкая.", "La rivière est large.", "широкий", 1], ["Небо голубое.", "Le ciel est bleu.", "синий", 1]];
+
+
+
+const LS_KEY = 'russe_vocab_v1';
+const CAT_LABELS = {nom:'NOM',verbe:'VERBE',adj:'ADJ.',adv:'ADV.'};
+const CAT_CSS = {nom:'cat-nom',verbe:'cat-verbe',adj:'cat-adj',adv:'cat-adv'};
+
+// ══ STATE ══
+let filters = {ex:['qcm_ver','qcm_th','compl_ver','compl_th','phrase'], cat:['nom','verbe','adj','adv']};
+let modes = {srs:false, chrono:false};
+let session = {qs:[], cur:0, right:0, wrong:0, isReview:false, statsByCat:{nom:{r:0,w:0},verbe:{r:0,w:0},adj:{r:0,w:0},adv:{r:0,w:0}}};
+let answered = false, streakHistory = [];
+let chronoTimer = null;
+let wordStats = {}, errorList = [], srsData = {};
+
+// ══ PERSISTENCE ══
+function saveState(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify({wordStats,errorList,srsData,modes,filters}));}catch(e){}
+}
+function loadState(){
+  try{
+    const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+    if(d.wordStats) wordStats=d.wordStats;
+    if(d.errorList) errorList=d.errorList;
+    if(d.srsData) srsData=d.srsData;
+    if(d.modes) modes=d.modes;
+    if(d.filters) filters=d.filters;
+    syncChips(); updateErrBadge(); updateReviewBtn();
+    const total=Object.values(wordStats).reduce((a,v)=>a+(v.r||0)+(v.w||0),0);
+    if(total>0) showToast('✓ PROGRESSION RESTAURÉE · '+total+' QUESTIONS');
+  }catch(e){}
+}
+function syncChips(){
+  document.getElementById('chipSRS').classList.toggle('active',modes.srs);
+  document.getElementById('chipChrono').classList.toggle('active',modes.chrono);
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    el.classList.toggle('active', (filters[el.dataset.f]||[]).includes(el.dataset.v));
+  });
+}
+function exportData(){
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({wordStats,errorList,srsData,exportDate:new Date().toISOString()},null,2));
+  a.download='vocab-progression-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+}
+function importData(event){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.wordStats) wordStats=d.wordStats;
+      if(d.errorList) errorList=d.errorList;
+      if(d.srsData) srsData=d.srsData;
+      saveState(); updateErrBadge(); updateReviewBtn();
+      showToast('✓ DONNÉES IMPORTÉES');
+    }catch(err){alert('Fichier invalide');}
+  };
+  reader.readAsText(event.target.files[0]);
+}
+function resetStats(){
+  if(!confirm('Réinitialiser toutes les statistiques ?')) return;
+  wordStats={}; errorList=[]; srsData={};
+  saveState(); updateErrBadge(); updateReviewBtn(); renderStatTab(); renderErrTab();
+  showToast('STATS RÉINITIALISÉES');
+}
+
+// ══ SRS ══
+function getSrsState(key){
+  const d=srsData[key];
+  if(!d) return 'new';
+  if(d.interval>=21) return 'known';
+  if(d.due&&new Date(d.due)<=new Date()) return 'due';
+  return 'learning';
+}
+function updateSrs(key,ok){
+  if(!srsData[key]) srsData[key]={interval:1,due:null,streak:0};
+  const d=srsData[key];
+  if(ok){d.streak++;d.interval=Math.min(d.interval*(d.streak>2?2.5:1.5),60);}
+  else{d.streak=0;d.interval=1;}
+  const due=new Date();
+  due.setDate(due.getDate()+Math.round(d.interval));
+  d.due=due.toISOString();
+}
+function weightedRand(pool){
+  const w=pool.map(m=>{
+    const st=getSrsState(m.ru);
+    return 1+(st==='due'?3:0)+(st==='new'?1:0);
+  });
+  const sum=w.reduce((a,b)=>a+b,0);
+  let r=Math.random()*sum;
+  for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i];}
+  return pool[pool.length-1];
+}
+
+// ══ FILTERS ══
+function toggleFilter(el){
+  const f=el.dataset.f,v=el.dataset.v;
+  const idx=filters[f].indexOf(v);
+  if(idx>=0){if(filters[f].length>1){filters[f].splice(idx,1);el.classList.remove('active');}}
+  else{filters[f].push(v);el.classList.add('active');}
+  saveState();
+}
+function toggleMode(m,el){modes[m]=!modes[m];el.classList.toggle('active',modes[m]);saveState();}
+
+// ══ NAV ══
+function show(id){['homeScreen','exScreen','resultScreen'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function goHome(){stopChrono();streakHistory=[];show('homeScreen');renderErrTab();renderStatTab();renderPhrasesTab();}
+function switchTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');document.getElementById(id).classList.add('active');
+  if(id==='tabErr') renderErrTab();
+  if(id==='tabStat') renderStatTab();
+  if(id==='tabPhrases') renderPhrasesTab();
+}
+function showToast(msg,dur=3000){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+function updateReviewBtn(){
+  document.getElementById('reviewBtn').style.display=errorList.length>0?'block':'none';
+}
+
+// ══ UTILS ══
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+function rand(a){return a[Math.floor(Math.random()*a.length)];}
+
+// ══ BUILD QUESTIONS ══
+function buildQuestions(pool, n, isReview, mode){
+  const qs=[];
+  let attempts=0;
+  for(let i=0;i<n&&attempts<n*20;i++){
+    attempts++;
+    const mot = (modes.srs&&!isReview)?weightedRand(pool):rand(pool);
+    let type;
+    if(mode==='phrases_only') type='phrase';
+    else if(isReview) type=rand(['qcm_ver','qcm_th','compl_ver','compl_th']);
+    else type=rand([...filters.ex]);
+
+    let q;
+    if(type==='qcm_ver') q=buildQCMver(mot);
+    else if(type==='qcm_th') q=buildQCMth(mot);
+    else if(type==='compl_ver') q=buildComplVer(mot);
+    else if(type==='compl_th') q=buildComplTh(mot);
+    else q=buildPhrase(pool,mot);
+
+    if(q) qs.push(q);
+    else i--;
+  }
+  return qs;
+}
+
+// QCM VERSION (RU→FR)
+function buildQCMver(mot){
+  const wrong=shuffle(MOTS.filter(m=>m.ru!==mot.ru&&m.fr!==mot.fr)).slice(0,5).map(m=>m.fr);
+  return {type:'qcm_ver',mot,correct:mot.fr,options:shuffle([mot.fr,...wrong]),exType:'VERSION · RU→FR'};
+}
+
+// QCM THÈME (FR→RU)
+function buildQCMth(mot){
+  const wrong=shuffle(MOTS.filter(m=>m.ru!==mot.ru&&m.cat===mot.cat)).slice(0,5).map(m=>m.ru);
+  if(wrong.length<3){
+    const extra=shuffle(MOTS.filter(m=>m.ru!==mot.ru)).slice(0,5).map(m=>m.ru);
+    wrong.push(...extra);
+  }
+  return {type:'qcm_th',mot,correct:mot.ru,options:shuffle([mot.ru,...wrong.slice(0,5)]),exType:'THÈME · FR→RU'};
+}
+
+// COMPLÉTION VERSION (RU→FR)
+function buildComplVer(mot){
+  return {type:'compl_ver',mot,correct:mot.fr,exType:'COMPLÉTION · RU→FR'};
+}
+
+// COMPLÉTION THÈME (FR→RU)
+function buildComplTh(mot){
+  return {type:'compl_th',mot,correct:mot.ru,exType:'COMPLÉTION · FR→RU'};
+}
+
+// PHRASE EN CONTEXTE
+function buildPhrase(pool, fallback){
+  const poolRus=new Set(pool.map(m=>m.ru));
+  const available=PHRASES_DATA.filter(p=>true); // all phrases available
+  if(available.length===0) return null;
+  const p=rand(available);
+  return {type:'phrase',phrase:p[0],fr:p[1],motCle:p[2],diff:p[3],correct:p[1],exType:'PHRASE EN CONTEXTE'};
+}
+
+// ══ RENDER QUESTION ══
+function renderQ(){
+  answered=false;
+  stopChrono();
+  document.getElementById('qCard').innerHTML='';
+  document.getElementById('aZone').innerHTML='';
+  document.getElementById('fbZone').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('homeBtn').classList.add('hidden');
+  document.getElementById('chronoWrap').classList.add('hidden');
+
+  const q=session.qs[session.cur];
+  document.getElementById('progFill').style.width=(session.cur/session.qs.length*100)+'%';
+
+  const badge=document.getElementById('exBadge');
+  badge.textContent=q.exType;
+  badge.className='ex-type-badge'+(q.type.includes('ver')?' ver':q.type.includes('th')?' th':' phr');
+
+  renderStreak();
+  const qc=document.getElementById('qCard');
+  const az=document.getElementById('aZone');
+
+  if(q.type==='qcm_ver'){
+    const cb=`<span class="cat-badge ${CAT_CSS[q.mot.cat]}">${CAT_LABELS[q.mot.cat]}</span>`
+             +(q.mot.genre?`<span class="genre-badge">${q.mot.genre}</span>`:'');
+    qc.innerHTML=`${cb}<div class="mot-ru">${q.mot.ru}</div>
+      <div class="q-label">Quelle est la traduction ?</div>`;
+    _qOpts=[...q.options]; _qCorrect=q.correct;
+    az.innerHTML=`<div class="options">${q.options.map((o,i)=>`<button class="opt-btn" onclick="pickOpt(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>`;
+    if(modes.chrono) startChrono(10);
+
+  }else if(q.type==='qcm_th'){
+    const cb=`<span class="cat-badge ${CAT_CSS[q.mot.cat]}">${CAT_LABELS[q.mot.cat]}</span>`;
+    qc.innerHTML=`${cb}<div class="mot-ru" style="font-size:22px;color:var(--text-muted)">${q.mot.fr}</div>
+      <div class="q-label">Quel est le mot russe ?</div>`;
+    _qOpts=[...q.options]; _qCorrect=q.correct;
+    az.innerHTML=`<div class="options">${q.options.map((o,i)=>`<button class="opt-btn" onclick="pickOpt(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>`;
+    if(modes.chrono) startChrono(10);
+
+  }else if(q.type==='compl_ver'){
+    const cb=`<span class="cat-badge ${CAT_CSS[q.mot.cat]}">${CAT_LABELS[q.mot.cat]}</span>`
+             +(q.mot.genre?`<span class="genre-badge">${q.mot.genre}</span>`:'');
+    qc.innerHTML=`${cb}<div class="mot-ru">${q.mot.ru}</div>
+      <div class="q-label">Traduis en français :</div>`;
+    az.innerHTML=`<div class="input-zone"><input class="text-input" id="inp" type="text" inputmode="text" placeholder="Traduction française..." autocomplete="off" autocorrect="off" spellcheck="false"></div>
+      <button class="btn-primary" id="checkBtn" onclick="answerCompl('ver')">VÉRIFIER</button>`;
+    setTimeout(()=>{const e=document.getElementById('inp');if(e)e.focus();},100);
+    document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')answerCompl('ver');});
+
+  }else if(q.type==='compl_th'){
+    const cb=`<span class="cat-badge ${CAT_CSS[q.mot.cat]}">${CAT_LABELS[q.mot.cat]}</span>`;
+    qc.innerHTML=`${cb}<div class="mot-ru" style="font-size:22px;color:var(--text-muted)">${q.mot.fr}</div>
+      <div class="q-label">Écris le mot russe :</div>`;
+    az.innerHTML=`<div class="input-zone"><input class="text-input" id="inp" type="text" inputmode="text" placeholder="Mot en russe..." autocomplete="off" autocorrect="off" spellcheck="false"></div>
+      <button class="btn-primary" id="checkBtn" onclick="answerCompl('th')">VÉRIFIER</button>`;
+    setTimeout(()=>{const e=document.getElementById('inp');if(e)e.focus();},100);
+    document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')answerCompl('th');});
+
+  }else if(q.type==='phrase'){
+    qc.innerHTML=`<div class="phrase-ru">${q.phrase}</div>
+      <div class="q-label">Quelle est la traduction correcte ?</div>`;
+    // Options: correct French translation + 5 other phrase translations
+    const wrongPhrases=shuffle(PHRASES_DATA.filter(p=>p[1]!==q.fr)).slice(0,5).map(p=>p[1]);
+    const opts=shuffle([q.fr,...wrongPhrases]);
+    _qOpts=[...opts]; _qCorrect=q.fr;
+    az.innerHTML=`<div class="options">${opts.map((o,i)=>`<button class="opt-btn" onclick="pickOpt(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>`;
+    if(modes.chrono) startChrono(15);
+  }
+}
+
+function esc(s){return s.replace(/'/g,"\'");}
+let _qOpts=[], _qCorrect='';
+function pickOpt(i){
+  const btn=document.querySelectorAll('.opt-btn')[i];
+  if(btn) answerQCM(btn,_qOpts[i],_qCorrect);
+}
+
+// ══ ANSWERS ══
+function answerQCM(btn,chosen,correct){
+  if(answered) return; answered=true; stopChrono();
+  document.querySelectorAll('.opt-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(_qOpts[i]===correct) b.classList.add('reveal');
+  });
+  const ok=chosen===correct;
+  btn.classList.add(ok?'correct':'wrong');
+  const q=session.qs[session.cur];
+  recordResult(q,ok);
+  streakHistory.push(ok); renderStreak();
+  if(ok) session.right++; else session.wrong++;
+  updateExScore();
+  showFeedback(ok,q);
+}
+
+function answerCompl(dir){
+  if(answered) return;
+  const inp=document.getElementById('inp');
+  if(!inp) return;
+  const val=inp.value.trim();
+  answered=true; inp.disabled=true; stopChrono();
+  const q=session.qs[session.cur];
+  // Comparison: accepte toute traduction partielle valide (avant " / " ou "(")
+  function checkAnswer(val, correct) {
+    if(val === correct) return true;
+    // Accept any valid part: "main / bras" → accept "main" or "bras"
+    const parts = correct.split(' / ').map(p => p.replace(/\s*\([^)]*\)/g,'').trim().toLowerCase());
+    return parts.includes(val.toLowerCase().trim());
+  }
+  const ok=checkAnswer(val, q.correct);
+  inp.classList.add(ok?'correct':'wrong');
+  recordResult(q,ok);
+  streakHistory.push(ok); renderStreak();
+  if(ok) session.right++; else session.wrong++;
+  updateExScore();
+  const btn=document.getElementById('checkBtn');if(btn)btn.disabled=true;
+  showFeedback(ok,q);
+}
+
+function recordResult(q,ok){
+  const key=q.mot?q.mot.ru:(q.type==='phrase'?'phrase_'+q.phrase.slice(0,20):q.motCle||'phrase');
+  if(!wordStats[key]) wordStats[key]={r:0,w:0};
+  if(ok) wordStats[key].r++; else wordStats[key].w++;
+  const cat=q.mot?q.mot.cat:'phrase';
+  if(session.statsByCat[cat]){
+    if(ok) session.statsByCat[cat].r++; else session.statsByCat[cat].w++;
+  }
+  if(!ok){
+    if(q.mot){
+      const ex=errorList.findIndex(e=>e.mot&&e.mot.ru===q.mot.ru);
+      if(ex>=0) errorList[ex].count++;
+      else errorList.push({mot:q.mot,count:1});
+    }
+  }
+  updateSrs(key,ok);
+  updateErrBadge(); updateReviewBtn(); saveState();
+}
+
+function showFeedback(ok,q){
+  const zone=document.getElementById('fbZone');
+  zone.classList.remove('hidden');
+  zone.className=`feedback ${ok?'correct-fb':'wrong-fb'}`;
+  const correctDisplay = q.type==='phrase' ? q.fr : (q.mot ? (q.type.includes('th')?q.mot.ru:q.mot.fr) : q.correct||'');
+  zone.innerHTML=`<div class="fb-title ${ok?'ok':'ko'}">${ok?'✓ CORRECT':'✗ INCORRECT'}</div>
+    ${!ok?`<div class="fb-body">Bonne réponse : <strong>${correctDisplay}</strong></div>`:''}
+    ${q.mot?`<div class="fb-note">${q.mot.fr} ↔ ${q.mot.ru}${q.mot.genre?' ('+q.mot.genre+')':''}</div>`:''}
+    ${q.type==='phrase'&&!ok?`<div class="fb-note">${q.phrase}</div>`:''}`;
+  document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('homeBtn').classList.remove('hidden');
+}
+
+function renderStreak(){
+  document.getElementById('streakBar').innerHTML=streakHistory.slice(-10).map(ok=>`<div class="s-dot ${ok?'ok':'ko'}"></div>`).join('');
+}
+function updateExScore(){
+  document.getElementById('exR').textContent=session.right;
+  document.getElementById('exW').textContent=session.wrong;
+}
+
+// ══ SESSION ══
+function startSession(isReview, mode){
+  let pool;
+  if(isReview){
+    if(!errorList.length){alert('Aucune erreur à réviser !');return;}
+    pool=errorList.map(e=>e.mot).filter(Boolean);
+  }else if(mode==='phrases_only'){
+    pool=MOTS; // not used for phrases but needed as non-empty pool
+  }else{
+    pool=MOTS.filter(m=>filters.cat.includes(m.cat));
+    if(!pool.length&&mode!=='phrases_only'){alert('Aucun mot avec ces filtres !');return;}
+  }
+  const n=parseInt(document.getElementById('numQ').value);
+  session={qs:buildQuestions(pool,n,isReview,mode),cur:0,right:0,wrong:0,isReview,
+    statsByCat:{nom:{r:0,w:0},verbe:{r:0,w:0},adj:{r:0,w:0},adv:{r:0,w:0}}};
+  document.getElementById('exR').textContent=0;
+  document.getElementById('exW').textContent=0;
+  show('exScreen'); renderQ();
+}
+
+function nextQ(){
+  answered=false;
+  session.cur++;
+  if(session.cur>=session.qs.length){showResult();return;}
+  renderQ();
+}
+
+function showResult(){
+  show('resultScreen');
+  const total=session.right+session.wrong;
+  const pct=total>0?Math.round(session.right/total*100):0;
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resR').textContent=session.right;
+  document.getElementById('resW').textContent=session.wrong;
+  document.getElementById('resMsg').textContent=pct>=90?'🏆 Excellent !':pct>=70?'👍 Bien !':pct>=50?'📚 Continue !':'💪 Encore !';
+  const details=Object.entries(session.statsByCat).filter(([c,s])=>s.r+s.w>0).map(([c,s])=>{
+    const p=Math.round(s.r/(s.r+s.w)*100);
+    const col=p>=80?'var(--green)':p>=50?'var(--gold)':'var(--red)';
+    return `<div class="stats-row"><div class="stats-lbl">${CAT_LABELS[c]}</div>
+      <div class="stats-bar-wrap"><div class="stats-bar-fill" style="width:${p}%;background:${col}"></div></div>
+      <div class="stats-pct">${p}%</div></div>`;
+  }).join('');
+  document.getElementById('resDetails').innerHTML=details;
+  document.getElementById('replayErrBtn').style.display=errorList.length>0?'block':'none';
+  const gr=Object.values(wordStats).reduce((a,v)=>a+(v.r||0),0);
+  const gw=Object.values(wordStats).reduce((a,v)=>a+(v.w||0),0);
+  document.getElementById('scoreRight').textContent=gr;
+  document.getElementById('scoreWrong').textContent=gw;
+}
+
+// ══ CHRONO ══
+function startChrono(sec){
+  stopChrono();
+  let left=sec;
+  document.getElementById('chronoWrap').classList.remove('hidden');
+  updateChronoDisplay(left,sec);
+  chronoTimer=setInterval(()=>{
+    left--;
+    updateChronoDisplay(left,sec);
+    if(left<=0){stopChrono();timeOut();}
+  },1000);
+}
+function stopChrono(){if(chronoTimer){clearInterval(chronoTimer);chronoTimer=null;}
+  const cw=document.getElementById('chronoWrap');if(cw)cw.classList.add('hidden');}
+function updateChronoDisplay(left,total){
+  const pct=left/total*100;
+  const col=pct>50?'var(--green)':pct>25?'var(--gold)':'var(--red)';
+  document.getElementById('chronoBar').style.width=pct+'%';
+  document.getElementById('chronoBar').style.background=col;
+  document.getElementById('chronoNum').textContent=left;
+  document.getElementById('chronoNum').style.color=col;
+}
+function timeOut(){
+  if(answered) return; answered=true;
+  const q=session.qs[session.cur];
+  recordResult(q,false);
+  streakHistory.push(false); renderStreak();
+  session.wrong++; updateExScore();
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  const inp=document.getElementById('inp'); if(inp) inp.disabled=true;
+  const chkBtn=document.getElementById('checkBtn'); if(chkBtn) chkBtn.disabled=true;
+  const zone=document.getElementById('fbZone');
+  zone.classList.remove('hidden');
+  zone.className='feedback wrong-fb';
+  zone.innerHTML=`<div class="fb-title ko">⏱ TEMPS ÉCOULÉ !</div>
+    <div class="fb-body">Bonne réponse : <strong>${q.correct}</strong></div>`;
+  document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('homeBtn').classList.remove('hidden');
+}
+
+// ══ TABS ══
+function updateErrBadge(){
+  const b=document.getElementById('errBadge');
+  if(errorList.length>0){b.style.display='inline-flex';b.textContent=errorList.length;}
+  else b.style.display='none';
+}
+
+function renderErrTab(){
+  const div=document.getElementById('errContent');
+  if(!errorList.length){div.innerHTML='<div class="empty-state">🎉 Aucune erreur !<br>Continue à t\'entraîner.</div>';return;}
+  const sorted=[...errorList].sort((a,b)=>b.count-a.count);
+  div.innerHTML=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-dim);letter-spacing:2px;margin-bottom:12px">${errorList.length} MOT(S) À RETRAVAILLER</div>
+    ${sorted.map(e=>`<div class="error-item">
+      <div><div class="error-mot">${e.mot?e.mot.ru:'?'}</div>
+      <div class="error-meta">${e.mot?e.mot.fr:'?'}</div></div>
+      <div class="error-count">✗ ${e.count}</div>
+    </div>`).join('')}
+    <button class="btn-primary" onclick="startSession(true)" style="margin-top:16px">🔁 RÉVISER →</button>
+    <button class="btn-danger" onclick="clearErrors()">Effacer la liste</button>`;
+}
+
+function clearErrors(){
+  if(confirm('Effacer la liste des erreurs ?')){errorList=[];updateErrBadge();updateReviewBtn();saveState();renderErrTab();}
+}
+
+function renderStatTab(){
+  const div=document.getElementById('statContent');
+  const total=Object.values(wordStats).reduce((a,v)=>a+(v.r||0)+(v.w||0),0);
+  if(!total){div.innerHTML='<div class="empty-state">Lance une session<br>pour voir tes stats.</div>';return;}
+  const gr=Object.values(wordStats).reduce((a,v)=>a+(v.r||0),0);
+  const gpct=Math.round(gr/total*100);
+  const hard=Object.entries(wordStats).filter(([k,v])=>(v.r+v.w)>=3)
+    .map(([k,v])=>({key:k,pct:Math.round(v.r/(v.r+v.w)*100),total:v.r+v.w}))
+    .sort((a,b)=>a.pct-b.pct).slice(0,8);
+  div.innerHTML=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-dim);letter-spacing:2px;margin-bottom:12px">GLOBAL — ${total} QUESTIONS</div>
+    <div class="stats-row"><div class="stats-lbl">Score global</div>
+      <div class="stats-bar-wrap"><div class="stats-bar-fill" style="width:${gpct}%;background:${gpct>=80?'var(--green)':gpct>=50?'var(--gold)':'var(--red)'}"></div></div>
+      <div class="stats-pct">${gpct}%</div></div>
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-dim);margin-top:4px;margin-bottom:4px">${gr} ✓ · ${total-gr} ✗</div>
+    ${hard.length?`<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text-dim);margin-top:14px;margin-bottom:8px">MOTS LES PLUS DIFFICILES</div>
+    ${hard.map(h=>`<div class="stats-row"><div class="stats-lbl">${h.key}</div>
+      <div class="stats-bar-wrap"><div class="stats-bar-fill" style="width:${h.pct}%;background:var(--red)"></div></div>
+      <div class="stats-pct">${h.pct}%</div></div>`).join('')}`:''}`;
+}
+
+function renderPhrasesTab(){
+  const div=document.getElementById('phrasesContent');
+  const search='';
+  div.innerHTML=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-dim);letter-spacing:2px;margin-bottom:12px">${PHRASES_DATA.length} PHRASES</div>
+    ${PHRASES_DATA.map(p=>`<div class="phrase-item">
+      <div class="phrase-ru-small">${p[0]} <span class="diff-badge diff-${p[3]}">${['','⭐','⭐⭐','⭐⭐⭐'][p[3]]||''}</span></div>
+      <div class="phrase-fr-small">${p[1]}</div>
+    </div>`).join('')}`;
+}
+
+// ══ INIT ══
+document.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  renderErrTab();
+  renderStatTab();
+  renderPhrasesTab();
+});
+
+</script>
+</body>
+</html>
